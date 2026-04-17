@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rosa-claro: #fce4ec;
+      --rosa-medio: #f8bbd0;
+      --rosa-oscuro: #f48fb1;
+      --rosa-acento: #e91e8c;
+      --hueso: #f5f0e8;
+      --blanco: #ffffff;
+      --negro: #1a1a1a;
+      --gris-suave: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--hueso);
+      color: var(--negro);
+    }
+
+    /* ───────── PORTADA ───────── */
+    header {
+      background: linear-gradient(135deg, #fce4ec 0%, #fad7e8 35%, #f8bbd0 65%, #f9a8d4 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 60px 40px 50px;
+      text-align: center;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* burbujas decorativas */
+    header::before {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      top: -80px; left: -80px;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(233,30,140,0.08);
+      bottom: -60px; right: -60px;
+    }
+
+    .label-portafolio {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--rosa-acento);
+      margin-bottom: 6px;
+    }
+
+    .titulo-principal {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #880e4f;
+      text-shadow: 0 2px 6px rgba(233,30,140,0.12);
+      margin-bottom: 10px;
+    }
+
+    .especialidad {
+      font-family: 'Lato', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ad1457;
+      margin-bottom: 18px;
+    }
+
+    .by-autor {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: #c2185b;
+      margin-bottom: 30px;
+    }
+
+    /* ── redes sociales ── */
+    .redes {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .red-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 30px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .red-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.16); }
+
+    .red-fb {
+      background: #1877f2;
+      color: #fff;
+    }
+    .red-ig {
+      background: linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);
+      color: #fff;
+    }
+
+    .red-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+    /* ───────── CONTENEDOR CARDS ───────── */
+    .cards-section {
+      background: var(--hueso);
+      padding: 50px 30px 60px;
+    }
+
+    .cards-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #880e4f;
+      margin-bottom: 32px;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 26px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ───────── CARD ───────── */
+    .card {
+      background: var(--blanco);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(233,30,140,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(233,30,140,0.15);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      display: block;
+      border-bottom: 3px solid #f8bbd0;
+    }
+    .card-img svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rosa-acento);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--negro);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.83rem;
+      color: #555;
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .btn-ver {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: #880e4f;
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      align-self: flex-start;
+    }
+    .btn-ver:hover { background: #c2185b; transform: scale(1.04); }
+
+    /* ───────── FOOTER ───────── */
+    footer {
+      background: linear-gradient(90deg, #880e4f 0%, #c2185b 100%);
+      color: #fce4ec;
+      padding: 36px 40px;
+      text-align: center;
+    }
+
+    .footer-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .footer-info {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .footer-divider {
+      width: 50px; height: 2px;
+      background: rgba(255,255,255,0.35);
+      margin: 14px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════ PORTADA ════════ -->
+  <header>
+    <p class="label-portafolio">✦ Portafolio ✦</p>
+    <h1 class="titulo-principal">Cultura Digital 2</h1>
+    <p class="especialidad">Inteligencia Artificial</p>
+    <p class="by-autor">by Emilia K</p>
+
+    <!-- Redes sociales -->
+    <div class="redes">
+      <a target="_blank"href="https://www.facebook.com/Emilia Krisyel.dev" class="red-btn red-fb">
+        <!-- Facebook icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.84c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99C18.34 21.13 22 16.99 22 12z"/>
+        </svg>
+        Facebook
+      </a>
+      <a target="_blank"href="https://www.instagram.com/millard_plus" class="red-btn red-ig">
+        <!-- Instagram icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        Instagram
+      </a>
+    </div>
+  </header>
+
+  <!-- ════════ SECCIÓN CARDS ════════ -->
+  <section class="cards-section">
+    <h2>Mis Tareas</h2>
+    <div class="cards-grid">
+
+      <!-- CARD 1: Introducción a la IA -->
+      <div class="card">
+        <div class="card-img">
+          <img src="imagenes/timb.jpg"width="100%" height="">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 01</span>
+          <h3 class="card-title">el padre del internet</h3>
+          <p class="card-desc">tim berners lee es considerado el padre del internet,creador de la www.</p>
+          <a href="tarea1.html" class="btn-ver">Ver Tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 2: Redes Neuronales -->
+      <div class="card">
+        <div class="card-img">
+          <img src="imagenes/lenguajes.jpg"width="100%" height="">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 02</span>
+          <h3 class="card-title">lenguajes de diseño y programacion</h3>
+          <p class="card-desc">existen diferentes lenguajes,cada uno con un enfoque especifico,existen lenguaje de diseño y maquetacion y lenguajes de programacion.</p>
+          <a href="tarea02.html" class="btn-ver">Ver Tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 3: Machine Learning -->
+      <div class="card">
+         <div class="card-img">
+         <img src="imagenes/html5.jpg"width="100%" height="">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 03</span>
+          <h3 class="card-title">guia para apdrender html5</h3>
+          <p class="card-desc">nos guie desde cero a conocer todas las estiquetas,conceptos y caracteristicas necesarias para aprender el lenguaje.</p>
+          <a href="tarea03.html" class="btn-ver">Ver Tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 4: Ética en la IA -->
+      <div class="card">
+        <div class="card-img">
+        <img src="imagenes/css3.jpg"width="100%" height="">
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 04</span>
+          <h3 class="card-title">guia para aprender css3</h3>
+          <p class="card-desc">nos guie desde cero a conocer todas las clases y propiedades ,conceptos y demas caracteriscas necesarias para aprender.</p>
+          <a href="tarea04.html" class="btn-ver">Ver Tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 5: Procesamiento de Lenguaje -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <defs><linearGradient id="g5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fce4ec"/><stop offset="100%" style="stop-color:#f8bbd0"/></linearGradient></defs>
+            <rect width="300" height="160" fill="url(#g5)"/>
+            <!-- burbuja de texto izq -->
+            <rect x="20" y="25" width="130" height="40" rx="12" fill="#fff" stroke="#e91e8c" stroke-width="2"/>
+            <polygon points="35,65 25,80 55,65" fill="#fff" stroke="#e91e8c" stroke-width="2"/>
+            <rect x="30" y="35" width="70" height="6" rx="3" fill="#f48fb1"/>
+            <rect x="30" y="47" width="50" height="6" rx="3" fill="#fce4ec" stroke="#f48fb1" stroke-width="1"/>
+            <!-- burbuja de texto der -->
+            <rect x="150" y="75" width="130" height="40" rx="12" fill="#e91e8c"/>
+            <polygon points="265,115 275,130 245,115" fill="#e91e8c"/>
+            <rect x="162" y="85" width="70" height="6" rx="3" fill="#fff" opacity="0.8"/>
+            <rect x="162" y="97" width="50" height="6" rx="3" fill="#fff" opacity="0.5"/>
+            <!-- ondas de sonido -->
+            <path d="M 130 80 Q 140 70 130 60" fill="none" stroke="#c2185b" stroke-width="2"/>
+            <path d="M 137 85 Q 152 70 137 55" fill="none" stroke="#c2185b" stroke-width="1.5" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 05</span>
+          <h3 class="card-title">Procesamiento de Lenguaje</h3>
+          <p class="card-desc">Estudio del PLN: cómo las máquinas comprenden y generan lenguaje humano.</p>
+          <a href="#" class="btn-ver">Ver Tarea</a>
+        </div>
+      </div>
+
+      <!-- CARD 6: Proyecto Final -->
+      <div class="card">
+        <div class="card-img">
+          <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+            <defs><linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f9a8d4"/><stop offset="100%" style="stop-color:#fce4ec"/></linearGradient></defs>
+            <rect width="300" height="160" fill="url(#g6)"/>
+            <!-- trofeo -->
+            <rect x="130" y="120" width="40" height="10" rx="3" fill="#e91e8c"/>
+            <rect x="140" y="105" width="20" height="18" rx="2" fill="#c2185b"/>
+            <path d="M110,40 Q110,95 150,95 Q190,95 190,40 Z" fill="#fff" stroke="#e91e8c" stroke-width="2.5"/>
+            <!-- asas del trofeo -->
+            <path d="M110,50 Q88,50 88,68 Q88,86 110,86" fill="none" stroke="#e91e8c" stroke-width="2.5"/>
+            <path d="M190,50 Q212,50 212,68 Q212,86 190,86" fill="none" stroke="#e91e8c" stroke-width="2.5"/>
+            <!-- estrella dentro -->
+            <text x="150" y="78" font-size="28" text-anchor="middle" fill="#e91e8c">★</text>
+            <!-- destellos -->
+            <text x="55" y="45" font-size="20" fill="#f48fb1" opacity="0.8">✦</text>
+            <text x="238" y="55" font-size="16" fill="#e91e8c" opacity="0.7">✦</text>
+            <text x="70" y="130" font-size="12" fill="#f48fb1" opacity="0.6">✦</text>
+            <text x="220" y="125" font-size="20" fill="#c2185b" opacity="0.5">✦</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 06</span>
+          <h3 class="card-title">Proyecto Final</h3>
+          <p class="card-desc">Desarrollo de un proyecto integrador aplicando los conocimientos de IA del semestre.</p>
+          <a href="#" class="btn-ver">Ver Tarea</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════ PIE DE PÁGINA ════════ -->
+  <footer>
+    <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios 144</p>
+    <div class="footer-divider"></div>
+    <p class="footer-info">Especialidad: Inteligencia Artificial &nbsp;|&nbsp; Emilia Kristel Oseguera Villanueva</p>
+    <p class="footer-info" style="margin-top:6px; opacity:0.75;">Docente: Jordy Chirino Balcazar</p>
+  </footer>
+
+</body>
+</html>
